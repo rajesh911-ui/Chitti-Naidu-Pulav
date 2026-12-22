@@ -1,4 +1,4 @@
-# Chitti Naidu Pulav — Full-Stack Restaurant Ordering & Control System
+# Chitti Naidu Pulav  Full-Stack Restaurant Ordering & Control System
 
 A full-stack Andhra restaurant ordering web application and role-based operations control portal built with **React + TypeScript + Vite + Tailwind CSS** on the frontend and **Python + SQLite** on the backend.
 
