@@ -89,3 +89,7 @@ python server.py
 Open in browser:
 - **Customer Website:** `http://localhost:8080/`
 - **Chitti Naidu Pulav Control:** `http://localhost:8080/admin`
+
+### GitHub Pages
+
+The Pages workflow builds with the `/Chitti-Naidu-Pulav/` base path and publishes the app shell as `404.html`. This keeps navigation and direct links such as `/Chitti-Naidu-Pulav/menu` working under the repository's project URL.

@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AppProvider } from '@/context/AppContext';
 import { FrameBorder } from '@/components/FrameBorder';
 import { Layout } from '@/components/Layout';
@@ -24,7 +24,7 @@ export function App() {
         idleSpeed={3}
         idleStrength={2}
       />
-      <HashRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route path="/admin" element={<AdminPage />} />
           <Route
@@ -40,7 +40,7 @@ export function App() {
             }
           />
         </Routes>
-      </HashRouter>
+      </BrowserRouter>
     </AppProvider>
   );
 }

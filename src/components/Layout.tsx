@@ -11,12 +11,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     document.title = 'Chitti Naidu Pulav — Authentic Andhra Kitchen';
   }, []);
 
-  const handleOrderClick = (e: React.MouseEvent, target = '/menu') => {
-    e.preventDefault();
+  const handleOrderHistoryClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!user) {
-      navigate(`/login?next=${encodeURIComponent(target)}`);
-    } else {
-      navigate(target);
+      e.preventDefault();
+      navigate(`/login?next=${encodeURIComponent('/menu?tab=history')}`);
     }
   };
 
@@ -59,9 +57,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             >
               Overview
             </Link>
-            <a
-              href="/menu"
-              onClick={(e) => handleOrderClick(e, '/menu')}
+            <Link
+              to="/menu"
               className={`font-label text-sm font-semibold pb-1 transition-colors ${
                 location.pathname === '/menu' && !location.search.includes('tab=history')
                   ? 'text-light-primary-container border-b-2 border-light-primary-container'
@@ -69,10 +66,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               }`}
             >
               Menu &amp; Cart
-            </a>
-            <a
-              href="/menu?tab=history"
-              onClick={(e) => handleOrderClick(e, '/menu?tab=history')}
+            </Link>
+            <Link
+              to="/menu?tab=history"
+              onClick={handleOrderHistoryClick}
               className={`font-label text-sm font-semibold pb-1 transition-colors ${
                 location.pathname === '/menu' && location.search.includes('tab=history')
                   ? 'text-light-primary-container border-b-2 border-light-primary-container'
@@ -80,7 +77,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               }`}
             >
               Order History
-            </a>
+            </Link>
           </nav>
 
           <div className="flex items-center gap-gutter-sm">
@@ -104,9 +101,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               </span>
               <span>{user ? user.name || user.phone : 'Sign In'}</span>
             </Link>
-            <a
-              href="/menu"
-              onClick={(e) => handleOrderClick(e, '/menu')}
+            <Link
+              to="/menu"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest hover:bg-light-primary-container font-label text-xs font-semibold transition-colors"
             >
               <span className="material-symbols-outlined text-base">shopping_bag</span>
@@ -116,7 +112,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   {cartCount}
                 </span>
               )}
-            </a>
+            </Link>
           </div>
         </div>
         {/* Mobile Navigation Strip */}
@@ -124,12 +120,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <Link to="/" className={location.pathname === '/' ? 'text-light-primary-container underline' : 'text-dark-surface-container-lowest'}>
             Overview
           </Link>
-          <a href="/menu" onClick={(e) => handleOrderClick(e, '/menu')} className={location.pathname === '/menu' && !location.search.includes('tab=history') ? 'text-light-primary-container underline' : 'text-dark-surface-container-lowest'}>
+          <Link to="/menu" className={location.pathname === '/menu' && !location.search.includes('tab=history') ? 'text-light-primary-container underline' : 'text-dark-surface-container-lowest'}>
             Menu &amp; Cart
-          </a>
-          <a href="/menu?tab=history" onClick={(e) => handleOrderClick(e, '/menu?tab=history')} className={location.pathname === '/menu' && location.search.includes('tab=history') ? 'text-light-primary-container underline' : 'text-dark-surface-container-lowest'}>
+          </Link>
+          <Link to="/menu?tab=history" onClick={handleOrderHistoryClick} className={location.pathname === '/menu' && location.search.includes('tab=history') ? 'text-light-primary-container underline' : 'text-dark-surface-container-lowest'}>
             Order History
-          </a>
+          </Link>
         </nav>
       </header>
 
@@ -151,8 +147,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
           <div className="flex flex-wrap items-center gap-gutter-md font-label text-xs font-semibold text-light-surface-container-high">
             <Link to="/" className="hover:text-accent">Main Overview</Link>
-            <a href="/menu" onClick={(e) => handleOrderClick(e, '/menu')} className="hover:text-accent">Order Menu</a>
-            <a href="/menu?tab=history" onClick={(e) => handleOrderClick(e, '/menu?tab=history')} className="hover:text-accent">Order History</a>
+            <Link to="/menu" className="hover:text-accent">Order Menu</Link>
+            <Link to="/menu?tab=history" onClick={handleOrderHistoryClick} className="hover:text-accent">Order History</Link>
             <Link to="/login" className="hover:text-accent">OTP Login</Link>
           </div>
         </div>
