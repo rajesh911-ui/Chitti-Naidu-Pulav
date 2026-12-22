@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Sign In — Chitti Naidu Pulav</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <meta property="og:title" content="Chitti Naidu Pulav — Authentic Andhra Kitchen">
+  <meta property="og:description" content="Traditional Andhra Pulao, Slow-Steamed Pot Biryani, Crispy Snacks & Homemade Bellam Junnu.">
+  <meta property="og:image" content="images/logo.png">
+  <meta name="theme-color" content="#FACC15">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/frame-border.js" defer></script>
+</head>
+<body class="bg-accent text-dark-surface-container-lowest font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-accent theme-page-bg">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-accent theme-header border-b-2 border-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="index.html" class="flex items-center gap-gutter-md">
+          <img src="images/logo.png" alt="Chitti Naidu Pulav logo" class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-dark-surface-container-lowest">
+          <div>
+            <span class="font-display text-headline-md text-dark-surface-container-lowest block">Chitti Naidu Pulav</span>
+            <span class="font-body text-body-sm text-dark-surface-container-lowest">Authentic Andhra Kitchen · Quick OTP Sign In</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" data-toggle-theme aria-label="Toggle theme" title="Toggle theme" class="inline-flex items-center justify-center px-3 py-2 rounded bg-dark-surface-container-lowest text-accent border-2 border-dark-surface-container-lowest hover:bg-dark-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" data-theme-icon>light_mode</span>
+          </button>
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest text-dark-surface-container-lowest hover:bg-dark-surface-container-lowest hover:text-accent font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">home</span>
+            <span>Overview</span>
+          </a>
+          <a href="menu.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">shopping_bag</span>
+            <span>Order Online</span>
+            <span data-cart-count class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-accent text-dark-surface-container-lowest font-mono text-label-sm tabular-nums">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Auth Card -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-page-margin py-gutter-xl flex items-center justify-center">
+      <div class="w-full rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest overflow-hidden grid grid-cols-1 md:grid-cols-12">
+
+        <!-- Left Editorial Panel -->
+        <div class="md:col-span-5 bg-dark-surface-container-lowest text-accent p-gutter-lg flex flex-col justify-between gap-gutter-md border-b-2 md:border-b-0 md:border-r-2 border-dark-surface-container-lowest">
+          <div class="flex flex-col gap-3">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-accent text-dark-surface-container-lowest font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm">lock</span>
+              Passwordless OTP Login
+            </span>
+            <h1 class="font-display text-headline-lg text-accent">Welcome to Chitti Naidu Pulav</h1>
+            <p class="font-body text-body-md text-light-surface-container-high">Sign in with your mobile number for faster pickup, delivery updates, and saved orders.</p>
+          </div>
+
+          <div class="rounded overflow-hidden border-2 border-accent/40 h-48">
+            <img src="images/image_2.png" alt="Pot Biryani" class="w-full h-full object-cover">
+          </div>
+
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-surface-container-high">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-accent">bolt</span><span>Instant 4-digit SMS OTP verification</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-body-md text-accent">local_dining</span><span>Track your Pot Biryani &amp; Pulao prep live</span></li>
+          </ul>
+        </div>
+
+        <!-- Right Interactive Form Panel -->
+        <div class="md:col-span-7 p-gutter-lg sm:p-gutter-xl flex flex-col justify-center">
+
+          <!-- Step 1: Phone Input -->
+          <form id="phone-form" class="flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-surface-container-lowest">Sign In with Mobile Number</h2>
+              <p class="font-body text-body-sm text-dark-surface-container-lowest/80 mt-1">We'll send a one-time 4-digit verification code.</p>
+            </div>
+
+            <div>
+              <label for="user-name" class="block font-label text-label-md text-dark-surface-container-lowest mb-1">Your Name (optional)</label>
+              <input id="user-name" type="text" placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded bg-accent/40 theme-pill border-2 border-dark-surface-container-lowest text-dark-surface-container-lowest placeholder:text-dark-surface-container-lowest/60 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary">
+            </div>
+
+            <div>
+              <label for="phone-input" class="block font-label text-label-md text-dark-surface-container-lowest mb-1">Mobile Number</label>
+              <div class="flex">
+                <span class="inline-flex items-center px-3.5 rounded-l bg-dark-surface-container-lowest text-accent font-mono text-body-md border-2 border-r-0 border-dark-surface-container-lowest">+91</span>
+                <input id="phone-input" type="tel" maxlength="10" inputmode="numeric" required placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-r bg-accent/40 theme-pill border-2 border-dark-surface-container-lowest text-dark-surface-container-lowest placeholder:text-dark-surface-container-lowest/60 font-mono text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary">
+              </div>
+              <p id="phone-error" class="hidden font-body text-body-sm text-light-primary-container mt-1">Please enter a valid 10-digit mobile number.</p>
+            </div>
+
+            <button type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span>Send OTP</span>
+              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+            </button>
+          </form>
+
+          <!-- Step 2: OTP Verification -->
+          <form id="otp-form" class="hidden flex-col gap-gutter-md">
+            <div>
+              <button id="back-to-phone" type="button" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary-container hover:underline mb-2">
+                <span class="material-symbols-outlined text-body-sm">arrow_back</span>
+                <span>Change number</span>
+              </button>
+              <h2 class="font-headline text-headline-md text-dark-surface-container-lowest">Enter 4-Digit OTP</h2>
+              <p id="otp-sent-to" class="font-body text-body-sm text-dark-surface-container-lowest/80 mt-1"></p>
+            </div>
+
+            <div class="rounded bg-dark-surface-container-lowest text-accent px-3.5 py-2.5 flex items-center justify-between font-mono text-body-sm">
+              <span>Demo OTP Code:</span>
+              <span id="demo-otp-code" class="text-title-md font-bold tracking-widest"></span>
+            </div>
+
+            <div class="flex gap-3 justify-between max-w-xs">
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-digit w-14 h-14 text-center rounded bg-accent/40 theme-pill border-2 border-dark-surface-container-lowest font-mono text-headline-md text-dark-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary" aria-label="OTP digit 1">
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-digit w-14 h-14 text-center rounded bg-accent/40 theme-pill border-2 border-dark-surface-container-lowest font-mono text-headline-md text-dark-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary" aria-label="OTP digit 2">
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-digit w-14 h-14 text-center rounded bg-accent/40 theme-pill border-2 border-dark-surface-container-lowest font-mono text-headline-md text-dark-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary" aria-label="OTP digit 3">
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-digit w-14 h-14 text-center rounded bg-accent/40 theme-pill border-2 border-dark-surface-container-lowest font-mono text-headline-md text-dark-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary" aria-label="OTP digit 4">
+            </div>
+            <p id="otp-error" class="hidden font-body text-body-sm text-light-primary-container">Invalid OTP. Please enter the 4-digit code shown above.</p>
+
+            <div class="flex items-center justify-between text-body-sm">
+              <span id="resend-timer" class="font-mono text-dark-surface-container-lowest/80">Resend in 30s</span>
+              <button id="resend-btn" type="button" disabled class="font-label text-label-md text-light-primary-container disabled:opacity-40 hover:underline">Resend OTP</button>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-veg text-on-veg border-2 border-dark-surface-container-lowest hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+              <span>Verify &amp; Sign In</span>
+              <span class="material-symbols-outlined text-title-md">verified</span>
+            </button>
+          </form>
+
+          <!-- Signed-In Profile View -->
+          <div id="signed-in-view" class="hidden flex-col gap-gutter-md">
+            <div class="flex items-center gap-3">
+              <span class="w-12 h-12 rounded-full bg-veg text-on-veg flex items-center justify-center border-2 border-dark-surface-container-lowest">
+                <span class="material-symbols-outlined text-headline-md">verified_user</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-md text-dark-surface-container-lowest">You're Signed In</h2>
+                <p id="profile-summary" class="font-mono text-body-md text-light-primary-container"></p>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-dark-surface-container-lowest">Your session is active across the Overview and Order Menu pages.</p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="menu.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest hover:bg-light-primary-container font-label text-label-md">
+                <span>Go to Order Menu</span>
+                <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+              </a>
+              <button id="sign-out-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-dark-surface-container-lowest text-accent border-2 border-dark-surface-container-lowest hover:bg-dark-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md">logout</span>
+                <span>Sign Out</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t-2 border-dark-surface-container-lowest bg-dark-surface-container-lowest text-accent">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="images/logo.png" alt="Chitti Naidu Pulav logo" class="w-8 h-8 rounded-full object-cover border border-accent">
+          <span class="font-display text-title-md text-accent">Chitti Naidu Pulav · Authentic Andhra Kitchen</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-md text-light-surface-container-high">
+          <a href="index.html" class="hover:text-accent">Main Overview</a>
+          <a href="menu.html" class="hover:text-accent">Order Menu</a>
+          <a href="login.html" class="hover:text-accent">OTP Login</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const phoneForm = document.getElementById('phone-form');
+      const otpForm = document.getElementById('otp-form');
+      const signedInView = document.getElementById('signed-in-view');
+      const phoneInput = document.getElementById('phone-input');
+      const nameInput = document.getElementById('user-name');
+      const phoneError = document.getElementById('phone-error');
+      const otpError = document.getElementById('otp-error');
+      const otpDigits = Array.from(document.querySelectorAll('.otp-digit'));
+      const demoCodeEl = document.getElementById('demo-otp-code');
+      const resendTimerEl = document.getElementById('resend-timer');
+      const resendBtn = document.getElementById('resend-btn');
+
+      let currentPhone = '';
+      let timerId = null;
+
+      function showView(view) {
+        phoneForm.classList.toggle('hidden', view !== 'phone');
+        phoneForm.classList.toggle('flex', view === 'phone');
+        otpForm.classList.toggle('hidden', view !== 'otp');
+        otpForm.classList.toggle('flex', view === 'otp');
+        signedInView.classList.toggle('hidden', view !== 'signedIn');
+        signedInView.classList.toggle('flex', view === 'signedIn');
+      }
+
+      async function requestOtp(phone, name) {
+        const res = await window.CNP.sendOtp(phone, name);
+        if (!res.ok) {
+          window.CNP.showToast(res.error || 'Failed to send OTP', true);
+          return false;
+        }
+        demoCodeEl.textContent = res.demoOtp;
+        otpDigits.forEach(d => d.value = '');
+        otpError.classList.add('hidden');
+        startTimer();
+        return true;
+      }
+
+      function startTimer() {
+        clearInterval(timerId);
+        let seconds = 30;
+        resendBtn.disabled = true;
+        resendTimerEl.textContent = `Resend in ${seconds}s`;
+        timerId = setInterval(() => {
+          seconds -= 1;
+          if (seconds <= 0) {
+            clearInterval(timerId);
+            resendTimerEl.textContent = 'Didn\'t receive it?';
+            resendBtn.disabled = false;
+          } else {
+            resendTimerEl.textContent = `Resend in ${seconds}s`;
+          }
+        }, 1000);
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const nextUrl = params.get('next');
+      const safeNext = (nextUrl && nextUrl.startsWith('menu.html')) ? nextUrl : '';
+
+      const existingUser = window.CNP.getUser();
+      if (existingUser) {
+        if (safeNext) {
+          window.location.replace(safeNext);
+          return;
+        }
+        document.getElementById('profile-summary').textContent = `${existingUser.name ? existingUser.name + ' · ' : ''}+91 ${existingUser.phone}`;
+        showView('signedIn');
+      } else {
+        showView('phone');
+      }
+
+      phoneForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const digits = phoneInput.value.replace(/\D/g, '');
+        if (digits.length !== 10) {
+          phoneError.classList.remove('hidden');
+          return;
+        }
+        phoneError.classList.add('hidden');
+        currentPhone = digits;
+        const ok = await requestOtp(currentPhone, nameInput.value.trim());
+        if (ok) {
+          document.getElementById('otp-sent-to').textContent = `Sent to +91 ${currentPhone}`;
+          showView('otp');
+          otpDigits[0].focus();
+        }
+      });
+
+      otpDigits.forEach((input, idx) => {
+        input.addEventListener('input', () => {
+          input.value = input.value.replace(/\D/g, '').slice(0, 1);
+          if (input.value && idx < otpDigits.length - 1) {
+            otpDigits[idx + 1].focus();
+          }
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && idx > 0) {
+            otpDigits[idx - 1].focus();
+          }
+        });
+      });
+
+      resendBtn.addEventListener('click', async () => {
+        const ok = await requestOtp(currentPhone, nameInput.value.trim());
+        if (ok) window.CNP.showToast('New OTP sent');
+      });
+
+      document.getElementById('back-to-phone').addEventListener('click', () => {
+        clearInterval(timerId);
+        showView('phone');
+      });
+
+      otpForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const entered = otpDigits.map(d => d.value).join('');
+        if (entered.length !== 4) {
+          otpError.classList.remove('hidden');
+          return;
+        }
+        const res = await window.CNP.verifyOtp(currentPhone, entered);
+        if (!res.ok) {
+          otpError.textContent = res.error || 'Invalid OTP.';
+          otpError.classList.remove('hidden');
+          return;
+        }
+        otpError.classList.add('hidden');
+        clearInterval(timerId);
+        window.CNP.setSession(res.user, res.token);
+        if (safeNext) {
+          window.CNP.showToast('Signed in! Opening menu...');
+          setTimeout(() => { window.location.href = safeNext; }, 500);
+          return;
+        }
+        document.getElementById('profile-summary').textContent = `${res.user.name ? res.user.name + ' · ' : ''}+91 ${res.user.phone}`;
+        showView('signedIn');
+        window.CNP.showToast('Signed in successfully!');
+      });
+
+      document.getElementById('sign-out-btn').addEventListener('click', async () => {
+        await window.CNP.logout();
+        showView('phone');
+        window.CNP.showToast('Signed out');
+      });
+    });
+  </script>
+</body>
+</html>

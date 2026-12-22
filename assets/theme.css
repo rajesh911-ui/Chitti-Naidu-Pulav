@@ -1,0 +1,35 @@
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Light Edition Theme Overrides */
+body.theme-light {
+  background-color: #FFFBEB !important;
+}
+
+body.theme-light header.theme-header {
+  background-color: #FFFFFF !important;
+}
+
+body.theme-light .theme-card {
+  background-color: #FFFFFF !important;
+}
+
+body.theme-light .theme-pill {
+  background-color: #FEF3C7 !important;
+}

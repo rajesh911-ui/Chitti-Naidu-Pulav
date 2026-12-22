@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Online Menu &amp; History — Chitti Naidu Pulav</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <meta property="og:title" content="Chitti Naidu Pulav — Authentic Andhra Kitchen">
+  <meta property="og:description" content="Traditional Andhra Pulao, Slow-Steamed Pot Biryani, Crispy Snacks & Homemade Bellam Junnu.">
+  <meta property="og:image" content="images/logo.png">
+  <meta name="theme-color" content="#FACC15">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/frame-border.js" defer></script>
+</head>
+<body class="bg-accent text-dark-surface-container-lowest font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-accent theme-page-bg">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-accent theme-header border-b-2 border-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="index.html" class="flex items-center gap-gutter-md">
+          <img src="images/logo.png" alt="Chitti Naidu Pulav logo" class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-dark-surface-container-lowest">
+          <div>
+            <span class="font-display text-headline-md text-dark-surface-container-lowest block">Chitti Naidu Pulav</span>
+            <div class="flex items-center gap-gutter-sm text-dark-surface-container-lowest">
+              <span class="inline-flex items-center gap-1 font-mono text-label-md text-light-primary-container tabular-nums">
+                <span class="material-symbols-outlined text-body-md text-light-primary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+                3.6
+              </span>
+              <span class="font-body text-body-sm text-dark-surface-container-lowest">(103 reviews) · Authentic Andhra Kitchen</span>
+            </div>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="index.html" class="font-label text-label-lg text-dark-surface-container-lowest hover:text-light-primary-container pb-1 transition-colors duration-state-change">Overview</a>
+          <button type="button" data-view-tab="menu" class="nav-view-btn font-label text-label-lg text-light-primary-container border-b-2 border-light-primary-container pb-1">Menu &amp; Cart</button>
+          <button type="button" data-view-tab="history" class="nav-view-btn font-label text-label-lg text-dark-surface-container-lowest hover:text-light-primary-container pb-1 transition-colors duration-state-change">Order History</button>
+          <a href="index.html#gallery" class="font-label text-label-lg text-dark-surface-container-lowest hover:text-light-primary-container pb-1 transition-colors duration-state-change">Dish Gallery</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" data-toggle-theme aria-label="Toggle theme" title="Toggle theme" class="inline-flex items-center justify-center px-3 py-2 rounded bg-dark-surface-container-lowest text-accent border-2 border-dark-surface-container-lowest hover:bg-dark-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" data-theme-icon>light_mode</span>
+          </button>
+          <a href="login.html" data-auth-link class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest text-dark-surface-container-lowest hover:bg-dark-surface-container-lowest hover:text-accent font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">person</span>
+            <span>Sign In</span>
+          </a>
+          <a href="#cart-panel" id="header-cart-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">shopping_bag</span>
+            <span>Cart</span>
+            <span data-cart-count class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-accent text-dark-surface-container-lowest font-mono text-label-sm tabular-nums">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Banner & View Switcher -->
+      <section class="rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container-lowest text-accent font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm text-accent" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                Freshly Cooked to Order
+              </span>
+              <!-- Primary View Switcher -->
+              <div class="inline-flex rounded-full bg-accent/50 theme-pill border-2 border-dark-surface-container-lowest p-0.5">
+                <button type="button" data-view-tab="menu" class="view-pill-btn px-3.5 py-1 rounded-full font-label text-label-sm bg-dark-surface-container-lowest text-accent transition-colors">Menu &amp; Cart</button>
+                <button type="button" data-view-tab="history" class="view-pill-btn px-3.5 py-1 rounded-full font-label text-label-sm text-dark-surface-container-lowest hover:text-light-primary-container transition-colors flex items-center gap-1.5">
+                  <span>Order History</span>
+                  <span id="history-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm tabular-nums">0</span>
+                </button>
+              </div>
+            </div>
+            <h1 id="page-title" class="font-display text-headline-lg text-dark-surface-container-lowest">Interactive Andhra Menu</h1>
+            <p id="page-subtitle" class="font-body text-body-md text-light-primary-container">Browse 28 authentic dishes across Signature Pulaos, Pot Biryanis, Snacks &amp; Traditional Sweets</p>
+          </div>
+
+          <!-- Search + Veg Toggle (Menu View Only) -->
+          <div id="menu-controls" class="flex flex-wrap items-center gap-gutter-sm w-full lg:w-auto">
+            <div class="relative flex-1 sm:w-64">
+              <span class="material-symbols-outlined text-body-md text-dark-surface-container-lowest absolute left-3 top-1/2 -translate-y-1/2">search</span>
+              <input id="menu-search" type="search" placeholder="Search pulao, biryani, pakoda..." class="w-full pl-9 pr-3 py-2 rounded bg-accent/40 theme-pill border-2 border-dark-surface-container-lowest text-dark-surface-container-lowest placeholder:text-dark-surface-container-lowest/60 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary">
+            </div>
+            <button id="veg-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-accent/40 theme-pill border-2 border-dark-surface-container-lowest text-dark-surface-container-lowest font-label text-label-md transition-colors duration-state-change">
+              <span class="w-3 h-3 rounded-full bg-veg inline-block border border-dark-surface-container-lowest"></span>
+              <span>Veg Only</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Tabs (Menu View Only) -->
+        <div id="category-tabs" class="flex flex-wrap gap-2 pt-gutter-sm border-t-2 border-dark-surface-container-lowest"></div>
+      </section>
+
+      <!-- VIEW 1: Menu Grid + Sticky Cart -->
+      <div id="menu-view" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Dishes Column -->
+        <section aria-label="Menu items" class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <div id="menu-count" class="font-label text-label-md text-dark-surface-container-lowest"></div>
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"></div>
+          <div id="menu-empty" class="hidden rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest p-gutter-xl text-center">
+            <span class="material-symbols-outlined text-display-lg text-light-primary-container mb-2">restaurant_menu</span>
+            <h2 class="font-headline text-headline-md text-dark-surface-container-lowest">No matching dishes found</h2>
+            <p class="font-body text-body-md text-dark-surface-container-lowest mt-1">Try clearing your search or switching off the Veg Only filter.</p>
+          </div>
+        </section>
+
+        <!-- Sticky Cart Sidebar -->
+        <aside id="cart-panel" class="lg:col-span-4 lg:sticky lg:top-24 rounded-md bg-dark-surface-container-lowest text-accent border-2 border-dark-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-lg text-accent">shopping_bag</span>
+              <h2 class="font-headline text-headline-md text-accent">Your Order</h2>
+            </div>
+            <button id="clear-cart-btn" type="button" class="font-label text-label-sm text-light-surface-container-high hover:text-accent underline hidden">Clear all</button>
+          </div>
+
+          <!-- Order Mode -->
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded bg-dark-surface-container border border-dark-outline-variant" role="radiogroup" aria-label="Order Type">
+            <button type="button" data-order-mode="Delivery" class="order-mode-btn py-1.5 rounded font-label text-label-sm bg-accent text-dark-surface-container-lowest">Delivery</button>
+            <button type="button" data-order-mode="Pickup" class="order-mode-btn py-1.5 rounded font-label text-label-sm text-accent hover:bg-dark-surface-container-high">Pickup</button>
+            <button type="button" data-order-mode="Dine-in" class="order-mode-btn py-1.5 rounded font-label text-label-sm text-accent hover:bg-dark-surface-container-high">Dine-in</button>
+          </div>
+
+          <!-- Cart Items -->
+          <div id="cart-items" class="flex flex-col gap-3 max-h-72 overflow-y-auto pr-1"></div>
+
+          <!-- Empty Cart State -->
+          <div id="cart-empty" class="py-8 text-center flex flex-col items-center gap-2 text-light-surface-container-high">
+            <span class="material-symbols-outlined text-display-lg text-accent/70">rice_bowl</span>
+            <p class="font-body text-body-md">Your clay pot is empty.</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Add Pulao, Pot Biryani, or Snacks from the menu to start your order.</p>
+          </div>
+
+          <!-- Totals & Checkout -->
+          <div id="cart-summary" class="hidden flex flex-col gap-gutter-sm border-t border-dark-outline-variant pt-gutter-sm">
+            <div class="flex justify-between font-body text-body-sm text-light-surface-container-high">
+              <span>Item Subtotal</span>
+              <span id="summary-subtotal" class="font-mono tabular-nums">₹0</span>
+            </div>
+            <div class="flex justify-between font-body text-body-sm text-light-surface-container-high">
+              <span>GST (5%)</span>
+              <span id="summary-gst" class="font-mono tabular-nums">₹0</span>
+            </div>
+            <div class="flex justify-between font-body text-body-sm text-light-surface-container-high">
+              <span id="summary-fee-label">Delivery &amp; Packing</span>
+              <span id="summary-fee" class="font-mono tabular-nums">₹35</span>
+            </div>
+            <div class="flex justify-between font-title text-title-lg text-accent border-t border-dark-outline-variant pt-2">
+              <span>Grand Total</span>
+              <span id="summary-total" class="font-mono tabular-nums">₹0</span>
+            </div>
+
+            <div class="mt-1">
+              <label id="order-location-label" for="order-location" class="block font-label text-label-sm text-light-surface-container-high mb-1">Delivery Address</label>
+              <input id="order-location" type="text" placeholder="Flat / Street / Landmark..." class="w-full px-3 py-2 rounded bg-dark-surface-container border border-dark-outline-variant text-accent placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:border-accent">
+            </div>
+
+            <div>
+              <label for="order-note" class="block font-label text-label-sm text-light-surface-container-high mb-1">Spice / Kitchen Note (optional)</label>
+              <input id="order-note" type="text" placeholder="e.g. Extra gongura chutney, less oil..." class="w-full px-3 py-2 rounded bg-dark-surface-container border border-dark-outline-variant text-accent placeholder:text-dark-on-surface-variant font-body text-body-sm focus:outline-none focus:border-accent">
+            </div>
+
+            <button id="place-order-btn" type="button" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary border-2 border-accent hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span>Place Order</span>
+              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- VIEW 2: Order History -->
+      <section id="history-view" class="hidden flex-col gap-gutter-lg" aria-label="Order History">
+        <!-- Stats Summary -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary-container">Total Orders</span>
+            <span id="stat-total-orders" class="font-mono text-headline-md text-dark-surface-container-lowest tabular-nums">0</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary-container">Total Spent</span>
+            <span id="stat-total-spent" class="font-mono text-headline-md text-dark-surface-container-lowest tabular-nums">₹0</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary-container">Active Orders</span>
+            <span id="stat-active-orders" class="font-mono text-headline-md text-dark-surface-container-lowest tabular-nums">0</span>
+          </div>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div id="history-filters" class="flex flex-wrap gap-2"></div>
+          <button id="refresh-history-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-dark-surface-container-lowest text-accent font-label text-label-md hover:bg-dark-surface">
+            <span class="material-symbols-outlined text-body-md">refresh</span>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <!-- Orders List -->
+        <div id="history-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+
+        <!-- Empty History -->
+        <div id="history-empty" class="hidden rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest p-gutter-xl text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-display-lg text-light-primary-container">receipt_long</span>
+          <h2 class="font-headline text-headline-md text-dark-surface-container-lowest">No orders yet</h2>
+          <p class="font-body text-body-md text-dark-surface-container-lowest/80 max-w-md">Once you place an order from the menu, it will appear here with live kitchen status and one-click reorder.</p>
+          <button type="button" data-view-tab="menu" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest font-label text-label-md">Browse Menu</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t-2 border-dark-surface-container-lowest bg-dark-surface-container-lowest text-accent mt-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="images/logo.png" alt="Chitti Naidu Pulav logo" class="w-8 h-8 rounded-full object-cover border border-accent">
+          <span class="font-display text-title-md text-accent">Chitti Naidu Pulav · Authentic Andhra Kitchen</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-md text-light-surface-container-high">
+          <a href="index.html" class="hover:text-accent">Main Overview</a>
+          <a href="menu.html" class="hover:text-accent">Order Menu</a>
+          <a href="menu.html?tab=history" class="hover:text-accent">Order History</a>
+          <a href="login.html" class="hover:text-accent">OTP Login</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-dark-surface-container-lowest/80 p-4">
+    <div class="max-w-md w-full rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-3">
+        <span class="w-12 h-12 rounded-full bg-veg text-on-veg flex items-center justify-center border-2 border-dark-surface-container-lowest">
+          <span class="material-symbols-outlined text-headline-md">check</span>
+        </span>
+        <div>
+          <h2 class="font-display text-headline-md text-dark-surface-container-lowest">Order Confirmed!</h2>
+          <p id="modal-order-id" class="font-mono text-label-md text-light-primary-container"></p>
+        </div>
+      </div>
+      <p id="modal-order-desc" class="font-body text-body-md text-dark-surface-container-lowest"></p>
+      <div class="rounded bg-accent/40 theme-pill border-2 border-dark-surface-container-lowest p-3 font-body text-body-sm text-dark-surface-container-lowest flex items-center gap-2">
+        <span class="material-symbols-outlined text-title-md text-light-primary-container">schedule</span>
+        <span>Estimated preparation time: <strong>25–35 mins</strong></span>
+      </div>
+      <div class="flex gap-2 justify-end pt-2">
+        <button id="modal-history-btn" type="button" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest font-label text-label-md hover:bg-light-primary-container">View Order History</button>
+        <button id="modal-close-btn" type="button" class="px-5 py-2.5 rounded bg-dark-surface-container-lowest text-accent font-label text-label-md hover:bg-dark-surface">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const CATEGORIES = [
+        'All',
+        'Signature Pulaos',
+        'Pot & Dum Biryani',
+        'Main Course',
+        'Snacks & Fries',
+        'Desserts & Drinks',
+        'Family Party Combo'
+      ];
+      const HISTORY_STATUSES = ['All', 'Confirmed', 'Preparing', 'Delivered', 'Cancelled'];
+
+      const params = new URLSearchParams(window.location.search);
+      const initialCat = params.get('cat');
+      let activeTab = params.get('tab') === 'history' ? 'history' : 'menu';
+      let activeCategory = CATEGORIES.includes(initialCat) ? initialCat : 'All';
+      let activeHistoryStatus = 'All';
+      let vegOnly = false;
+      let searchQuery = '';
+      let orderMode = 'Delivery';
+      let allOrders = [];
+
+      const tabsEl = document.getElementById('category-tabs');
+      const gridEl = document.getElementById('menu-grid');
+      const emptyEl = document.getElementById('menu-empty');
+      const countEl = document.getElementById('menu-count');
+      const searchInput = document.getElementById('menu-search');
+      const vegToggle = document.getElementById('veg-toggle');
+      const menuView = document.getElementById('menu-view');
+      const historyView = document.getElementById('history-view');
+      const menuControls = document.getElementById('menu-controls');
+
+      await window.CNP.fetchMenu();
+
+      function switchTab(tab) {
+        activeTab = tab;
+        const isHistory = tab === 'history';
+        menuView.classList.toggle('hidden', isHistory);
+        historyView.classList.toggle('hidden', !isHistory);
+        historyView.classList.toggle('flex', isHistory);
+        menuControls.classList.toggle('hidden', isHistory);
+        tabsEl.classList.toggle('hidden', isHistory);
+
+        document.getElementById('page-title').textContent = isHistory ? 'Order History & Live Status' : 'Interactive Andhra Menu';
+        document.getElementById('page-subtitle').textContent = isHistory
+          ? 'Track your recent orders, check itemized receipts, or reorder in one click'
+          : 'Browse 28 authentic dishes across Signature Pulaos, Pot Biryanis, Snacks & Traditional Sweets';
+
+        document.querySelectorAll('.view-pill-btn').forEach(btn => {
+          const active = btn.dataset.viewTab === tab;
+          btn.className = active
+            ? 'view-pill-btn px-3.5 py-1 rounded-full font-label text-label-sm bg-dark-surface-container-lowest text-accent transition-colors flex items-center gap-1.5'
+            : 'view-pill-btn px-3.5 py-1 rounded-full font-label text-label-sm text-dark-surface-container-lowest hover:text-light-primary-container transition-colors flex items-center gap-1.5';
+        });
+
+        document.querySelectorAll('.nav-view-btn').forEach(btn => {
+          const active = btn.dataset.viewTab === tab;
+          btn.className = active
+            ? 'nav-view-btn font-label text-label-lg text-light-primary-container border-b-2 border-light-primary-container pb-1'
+            : 'nav-view-btn font-label text-label-lg text-dark-surface-container-lowest hover:text-light-primary-container pb-1 transition-colors duration-state-change';
+        });
+
+        if (isHistory) loadOrders();
+      }
+
+      document.querySelectorAll('[data-view-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.viewTab));
+      });
+
+      function renderTabs() {
+        tabsEl.innerHTML = CATEGORIES.map(cat => {
+          const active = cat === activeCategory;
+          return `<button type="button" data-cat="${cat}" class="px-3.5 py-1.5 rounded-full border-2 border-dark-surface-container-lowest font-label text-label-md transition-colors duration-state-change ${active ? 'bg-dark-surface-container-lowest text-accent' : 'bg-accent/40 theme-pill text-dark-surface-container-lowest hover:bg-dark-surface-container-lowest hover:text-accent'}">${cat}</button>`;
+        }).join('');
+
+        tabsEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            renderTabs();
+            renderMenu();
+          });
+        });
+      }
+
+      function renderMenu() {
+        const cart = window.CNP.getCart();
+        const filtered = window.CNP.MENU_ITEMS.filter(item => {
+          if (activeCategory !== 'All' && item.category !== activeCategory) return false;
+          if (vegOnly && !item.veg) return false;
+          if (searchQuery && !`${item.name} ${item.desc} ${item.category}`.toLowerCase().includes(searchQuery)) return false;
+          return true;
+        });
+
+        countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'dish' : 'dishes'}${activeCategory !== 'All' ? ` in ${activeCategory}` : ''}`;
+        emptyEl.classList.toggle('hidden', filtered.length > 0);
+
+        gridEl.innerHTML = filtered.map(item => {
+          const inCart = cart.find(c => c.id === item.id);
+          const qty = inCart ? inCart.qty : 0;
+          return `
+            <article class="rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-44 border-b-2 border-dark-surface-container-lowest">
+                  <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                  <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-dark-surface-container-lowest text-accent font-label text-label-sm flex items-center gap-1">
+                      <span class="w-2.5 h-2.5 rounded-full ${item.veg ? 'bg-veg' : 'bg-nonveg'} inline-block"></span>
+                      ${item.veg ? 'Veg' : 'Non-Veg'}
+                    </span>
+                    ${item.popular ? '<span class="px-2 py-0.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Bestseller</span>' : ''}
+                  </div>
+                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-accent text-dark-surface-container-lowest border border-dark-surface-container-lowest font-mono text-label-sm">${item.spice}</span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-light-primary-container">${item.category}</span>
+                  <h3 class="font-headline text-title-lg text-dark-surface-container-lowest">${item.name}</h3>
+                  <p class="font-body text-body-sm text-dark-surface-container-lowest/85">${item.desc}</p>
+                </div>
+              </div>
+              <div class="px-gutter-md pb-gutter-md pt-2 flex items-center justify-between border-t border-dark-surface-container-lowest/20">
+                <span class="font-mono text-headline-md text-light-primary-container tabular-nums">₹${item.price.toLocaleString('en-IN')}</span>
+                ${qty === 0
+                  ? `<button type="button" data-add="${item.id}" class="inline-flex items-center gap-1 px-4 py-2 rounded bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-body-md">add</span><span>Add</span>
+                    </button>`
+                  : `<div class="inline-flex items-center rounded bg-dark-surface-container-lowest text-accent border-2 border-dark-surface-container-lowest overflow-hidden">
+                      <button type="button" data-dec="${item.id}" class="px-3 py-1.5 hover:bg-dark-surface font-mono text-title-md">-</button>
+                      <span class="px-3 py-1.5 font-mono text-label-lg tabular-nums">${qty}</span>
+                      <button type="button" data-inc="${item.id}" class="px-3 py-1.5 hover:bg-dark-surface font-mono text-title-md">+</button>
+                    </div>`
+                }
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        gridEl.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => window.CNP.addToCart(btn.dataset.add)));
+        gridEl.querySelectorAll('[data-inc]').forEach(btn => btn.addEventListener('click', () => window.CNP.updateCartQty(btn.dataset.inc, 1)));
+        gridEl.querySelectorAll('[data-dec]').forEach(btn => btn.addEventListener('click', () => window.CNP.updateCartQty(btn.dataset.dec, -1)));
+      }
+
+      function renderCart() {
+        const cart = window.CNP.getCart();
+        const itemsEl = document.getElementById('cart-items');
+        const emptyCartEl = document.getElementById('cart-empty');
+        const summaryEl = document.getElementById('cart-summary');
+        const clearBtn = document.getElementById('clear-cart-btn');
+
+        const isEmpty = cart.length === 0;
+        emptyCartEl.classList.toggle('hidden', !isEmpty);
+        summaryEl.classList.toggle('hidden', isEmpty);
+        clearBtn.classList.toggle('hidden', isEmpty);
+
+        itemsEl.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-dark-outline-variant/60">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${item.veg ? 'bg-veg' : 'bg-nonveg'} shrink-0"></span>
+                <p class="font-title text-body-md text-accent truncate">${item.name}</p>
+              </div>
+              <p class="font-mono text-body-sm text-light-surface-container-high tabular-nums">₹${item.price} × ${item.qty} = ₹${(item.price * item.qty).toLocaleString('en-IN')}</p>
+            </div>
+            <div class="inline-flex items-center rounded border border-accent/60 shrink-0">
+              <button type="button" data-cart-dec="${item.id}" class="px-2 py-0.5 hover:bg-dark-surface-container-high font-mono">-</button>
+              <span class="px-2 py-0.5 font-mono text-label-md tabular-nums">${item.qty}</span>
+              <button type="button" data-cart-inc="${item.id}" class="px-2 py-0.5 hover:bg-dark-surface-container-high font-mono">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        itemsEl.querySelectorAll('[data-cart-inc]').forEach(b => b.addEventListener('click', () => window.CNP.updateCartQty(b.dataset.cartInc, 1)));
+        itemsEl.querySelectorAll('[data-cart-dec]').forEach(b => b.addEventListener('click', () => window.CNP.updateCartQty(b.dataset.cartDec, -1)));
+
+        const subtotal = window.CNP.getCartSubtotal();
+        const gst = Math.round(subtotal * 0.05);
+        const fee = orderMode === 'Delivery' ? (subtotal >= 599 ? 0 : 35) : 0;
+        const total = subtotal + gst + fee;
+
+        document.getElementById('summary-subtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+        document.getElementById('summary-gst').textContent = `₹${gst.toLocaleString('en-IN')}`;
+        document.getElementById('summary-fee-label').textContent = orderMode === 'Delivery' ? (subtotal >= 599 ? 'Delivery (Free over ₹599)' : 'Delivery & Packing') : `${orderMode} Fee`;
+        document.getElementById('summary-fee').textContent = fee === 0 ? 'FREE' : `₹${fee}`;
+        document.getElementById('summary-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+      }
+
+      async function loadOrders() {
+        try {
+          const data = await window.CNP.fetchOrders();
+          if (data.ok) {
+            allOrders = data.orders || [];
+          }
+        } catch (_) {
+          allOrders = [];
+        }
+        renderHistory();
+      }
+
+      function statusBadgeClass(status) {
+        if (status === 'Delivered') return 'bg-veg text-on-veg';
+        if (status === 'Cancelled') return 'bg-light-primary text-light-on-primary';
+        if (status === 'Preparing') return 'bg-warning text-on-warning';
+        return 'bg-dark-surface-container-lowest text-accent';
+      }
+
+      function renderHistory() {
+        const badge = document.getElementById('history-count-badge');
+        badge.textContent = allOrders.length;
+        badge.classList.toggle('hidden', allOrders.length === 0);
+
+        const nonCancelled = allOrders.filter(o => o.status !== 'Cancelled');
+        const totalSpent = nonCancelled.reduce((s, o) => s + o.total, 0);
+        const activeCount = allOrders.filter(o => o.status === 'Confirmed' || o.status === 'Preparing').length;
+
+        document.getElementById('stat-total-orders').textContent = allOrders.length;
+        document.getElementById('stat-total-spent').textContent = `₹${totalSpent.toLocaleString('en-IN')}`;
+        document.getElementById('stat-active-orders').textContent = activeCount;
+
+        const filtersEl = document.getElementById('history-filters');
+        filtersEl.innerHTML = HISTORY_STATUSES.map(st => {
+          const active = st === activeHistoryStatus;
+          return `<button type="button" data-hstatus="${st}" class="px-3.5 py-1.5 rounded-full border-2 border-dark-surface-container-lowest font-label text-label-md transition-colors ${active ? 'bg-dark-surface-container-lowest text-accent' : 'bg-light-surface-container-highest theme-card text-dark-surface-container-lowest hover:bg-dark-surface-container-lowest hover:text-accent'}">${st}</button>`;
+        }).join('');
+        filtersEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          activeHistoryStatus = b.dataset.hstatus;
+          renderHistory();
+        }));
+
+        const filtered = activeHistoryStatus === 'All' ? allOrders : allOrders.filter(o => o.status === activeHistoryStatus);
+        const listEl = document.getElementById('history-list');
+        const emptyHistoryEl = document.getElementById('history-empty');
+
+        emptyHistoryEl.classList.toggle('hidden', filtered.length > 0);
+        listEl.innerHTML = filtered.map(order => `
+          <article class="rounded-md bg-light-surface-container-highest theme-card border-2 border-dark-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dark-surface-container-lowest/20 pb-2">
+                <div>
+                  <span class="font-mono text-title-md text-light-primary-container font-bold">${order.id}</span>
+                  <p class="font-body text-body-sm text-dark-surface-container-lowest/80">${order.created_at} · ${order.order_mode}</p>
+                </div>
+                <span class="px-3 py-1 rounded-full font-label text-label-sm ${statusBadgeClass(order.status)}">${order.status}</span>
+              </div>
+
+              <ul class="flex flex-col gap-1.5">
+                ${order.items.map(it => `
+                  <li class="flex justify-between items-center text-body-sm">
+                    <span class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full ${it.veg ? 'bg-veg' : 'bg-nonveg'}"></span>
+                      <span>${it.qty} × ${it.name}</span>
+                    </span>
+                    <span class="font-mono tabular-nums">₹${(it.price * it.qty).toLocaleString('en-IN')}</span>
+                  </li>
+                `).join('')}
+              </ul>
+
+              ${(order.address_or_table || order.note) ? `
+                <div class="rounded bg-accent/40 theme-pill border border-dark-surface-container-lowest/30 p-2 text-body-sm">
+                  ${order.address_or_table ? `<p><strong>Location:</strong> ${order.address_or_table}</p>` : ''}
+                  ${order.note ? `<p><strong>Note:</strong> ${order.note}</p>` : ''}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-dark-surface-container-lowest">
+              <div>
+                <span class="font-body text-body-sm text-dark-surface-container-lowest/80">Total Paid</span>
+                <p class="font-mono text-headline-md text-light-primary-container tabular-nums">₹${order.total.toLocaleString('en-IN')}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${order.status === 'Confirmed' ? `<button type="button" data-advance="${order.id}" data-next="Preparing" class="px-3 py-1.5 rounded bg-warning text-on-warning font-label text-label-sm">Mark Preparing</button>` : ''}
+                ${order.status === 'Preparing' ? `<button type="button" data-advance="${order.id}" data-next="Delivered" class="px-3 py-1.5 rounded bg-veg text-on-veg font-label text-label-sm">Mark Delivered</button>` : ''}
+                ${order.status === 'Confirmed' ? `<button type="button" data-advance="${order.id}" data-next="Cancelled" class="px-3 py-1.5 rounded border-2 border-dark-surface-container-lowest text-light-primary-container font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary">Cancel</button>` : ''}
+                <button type="button" data-reorder="${order.id}" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-dark-surface-container-lowest text-accent font-label text-label-sm hover:bg-dark-surface">
+                  <span class="material-symbols-outlined text-body-sm">replay</span>
+                  <span>Reorder</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        listEl.querySelectorAll('[data-reorder]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ord = allOrders.find(o => o.id === btn.dataset.reorder);
+            if (ord) {
+              window.CNP.reorderItems(ord.items);
+              switchTab('menu');
+            }
+          });
+        });
+
+        listEl.querySelectorAll('[data-advance]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const res = await window.CNP.updateOrderStatus(btn.dataset.advance, btn.dataset.next);
+            if (res.ok) {
+              window.CNP.showToast(`Order ${btn.dataset.advance} updated to ${btn.dataset.next}`);
+              loadOrders();
+            }
+          });
+        });
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderMenu();
+      });
+
+      vegToggle.addEventListener('click', () => {
+        vegOnly = !vegOnly;
+        vegToggle.setAttribute('aria-pressed', String(vegOnly));
+        vegToggle.classList.toggle('bg-veg', vegOnly);
+        vegToggle.classList.toggle('text-on-veg', vegOnly);
+        vegToggle.classList.toggle('bg-accent/40', !vegOnly);
+        renderMenu();
+      });
+
+      document.querySelectorAll('.order-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          orderMode = btn.dataset.orderMode;
+          document.querySelectorAll('.order-mode-btn').forEach(b => {
+            const active = b.dataset.orderMode === orderMode;
+            b.className = active
+              ? 'order-mode-btn py-1.5 rounded font-label text-label-sm bg-accent text-dark-surface-container-lowest'
+              : 'order-mode-btn py-1.5 rounded font-label text-label-sm text-accent hover:bg-dark-surface-container-high';
+          });
+          const locLabel = document.getElementById('order-location-label');
+          const locInput = document.getElementById('order-location');
+          if (orderMode === 'Delivery') {
+            locLabel.textContent = 'Delivery Address';
+            locInput.placeholder = 'Flat / Street / Landmark...';
+          } else if (orderMode === 'Pickup') {
+            locLabel.textContent = 'Pickup Time';
+            locInput.placeholder = 'e.g. In 25 mins, 8:30 PM...';
+          } else {
+            locLabel.textContent = 'Table Number / Party Size';
+            locInput.placeholder = 'e.g. Table 4, 4 guests...';
+          }
+          renderCart();
+        });
+      });
+
+      document.getElementById('clear-cart-btn').addEventListener('click', () => window.CNP.clearCart());
+      document.getElementById('refresh-history-btn').addEventListener('click', loadOrders);
+
+      document.getElementById('place-order-btn').addEventListener('click', async () => {
+        const btn = document.getElementById('place-order-btn');
+        const cart = window.CNP.getCart();
+        if (cart.length === 0) return;
+
+        const addressOrTable = document.getElementById('order-location').value.trim();
+        const note = document.getElementById('order-note').value.trim();
+
+        if (orderMode === 'Delivery' && !addressOrTable) {
+          window.CNP.showToast('Please enter a delivery address', true);
+          document.getElementById('order-location').focus();
+          return;
+        }
+
+        btn.disabled = true;
+        try {
+          const res = await window.CNP.placeOrder({
+            items: cart.map(c => ({ id: c.id, qty: c.qty })),
+            orderMode,
+            addressOrTable,
+            note
+          });
+          if (!res.ok) {
+            window.CNP.showToast(res.error || 'Could not place order', true);
+            return;
+          }
+          const order = res.order;
+          const user = window.CNP.getUser();
+          document.getElementById('modal-order-id').textContent = `Order #${order.id} · ${order.order_mode}`;
+          document.getElementById('modal-order-desc').textContent = `${user ? `Thanks, ${user.name || user.phone}! ` : ''}Your order of ₹${order.total.toLocaleString('en-IN')} has been saved to our kitchen queue.`;
+          const modal = document.getElementById('order-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          window.CNP.clearCart();
+          document.getElementById('order-note').value = '';
+          loadOrders();
+        } catch (err) {
+          window.CNP.showToast('Server error placing order', true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', () => {
+        const modal = document.getElementById('order-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('modal-history-btn').addEventListener('click', () => {
+        const modal = document.getElementById('order-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        switchTab('history');
+      });
+
+      window.addEventListener('cnp:cart-updated', () => {
+        renderMenu();
+        renderCart();
+      });
+
+      renderTabs();
+      renderMenu();
+      renderCart();
+      await loadOrders();
+      switchTab(activeTab);
+    });
+  </script>
+</body>
+</html>
