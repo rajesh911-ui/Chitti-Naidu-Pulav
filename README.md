@@ -92,4 +92,4 @@ Open in browser:
 
 ### GitHub Pages
 
-The Pages workflow builds with the `/Chitti-Naidu-Pulav/` base path and publishes the app shell as `404.html`. This keeps navigation and direct links such as `/Chitti-Naidu-Pulav/menu` working under the repository's project URL.
+The Pages workflow builds with the `/Chitti-Naidu-Pulav/` base path and publishes the app shell as `404.html`. This keeps navigation and direct links such as `/Chitti-Naidu-Pulav/menu` working under the repository's project URL. Its demo login accepts OTP `1234` without sending SMS; this client-only mode is not real authentication.

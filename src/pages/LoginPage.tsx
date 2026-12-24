@@ -6,8 +6,10 @@ export const LoginPage: React.FC = () => {
   const { user, setSession, logout, showToast } = useApp();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true';
   const rawNext = searchParams.get('next') || '';
   const safeNext = rawNext.startsWith('/menu') ? rawNext : '';
+  const demoCode = '1234';
 
   const [step, setStep] = useState<'phone' | 'otp' | 'signedIn'>(user ? 'signedIn' : 'phone');
   const [name, setName] = useState('');
@@ -34,6 +36,14 @@ export const LoginPage: React.FC = () => {
   }, [step, timer]);
 
   const requestOtp = async (cleanPhone: string) => {
+    if (isDemoMode) {
+      setDemoOtp(demoCode);
+      setDigits(['', '', '', '']);
+      setOtpError('');
+      setTimer(30);
+      return true;
+    }
+
     const res = await fetch('/api/auth/send-otp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -74,6 +84,24 @@ export const LoginPage: React.FC = () => {
       setOtpError('Please enter the 4-digit OTP code.');
       return;
     }
+
+    if (isDemoMode) {
+      if (code !== demoCode) {
+        setOtpError('Please enter the demo OTP shown above.');
+        return;
+      }
+
+      setSession({ phone, name: name.trim() }, 'demo-session');
+      if (safeNext) {
+        showToast('Signed in! Opening menu...');
+        navigate(safeNext);
+      } else {
+        showToast('Signed in successfully!');
+        setStep('signedIn');
+      }
+      return;
+    }
+
     const res = await fetch('/api/auth/verify-otp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -133,7 +161,9 @@ export const LoginPage: React.FC = () => {
                   Sign In with Mobile Number
                 </h2>
                 <p className="font-body text-xs text-dark-surface-container-lowest/80 mt-1">
-                  We&apos;ll send a one-time 4-digit verification code.
+                  {isDemoMode
+                    ? 'Demo mode: enter any 10-digit number and use OTP 1234. No SMS will be sent.'
+                    : "We'll send a one-time 4-digit verification code."}
                 </p>
               </div>
               <div>
