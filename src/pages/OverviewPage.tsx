@@ -3,16 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '@/context/AppContext';
 
 export const OverviewPage: React.FC = () => {
-  const { user, toggleTheme, theme } = useApp();
+  const { toggleTheme, theme } = useApp();
   const navigate = useNavigate();
 
-  const goOrder = (target = '/menu') => {
-    if (!user) {
-      navigate(`/login?next=${encodeURIComponent(target)}`);
-    } else {
-      navigate(target);
-    }
-  };
+  const goOrder = (target = '/menu') => navigate(target);
 
   const categories = [
     {
