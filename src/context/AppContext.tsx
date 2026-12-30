@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { demoMenu } from '@/demoMenu';
 
 export interface MenuItem {
   id: string;
@@ -71,6 +72,7 @@ const CART_KEY = 'cnp_cart';
 const USER_KEY = 'cnp_user';
 const TOKEN_KEY = 'cnp_token';
 const GUEST_KEY = 'cnp_guest_id';
+const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 
 function getOrCreateGuestId() {
   let id = localStorage.getItem(GUEST_KEY);
@@ -124,8 +126,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       const r = await fetch('/api/menu');
       const d = await r.json();
-      if (d.ok && Array.isArray(d.items)) setMenu(d.items);
-    } catch {}
+      if (d.ok && Array.isArray(d.items)) {
+        setMenu(IS_DEMO_MODE && d.items.length === 0 ? demoMenu : d.items);
+      } else if (IS_DEMO_MODE) {
+        setMenu(demoMenu);
+      }
+    } catch {
+      if (IS_DEMO_MODE) setMenu(demoMenu);
+    }
   }, []);
 
   useEffect(() => {
