@@ -221,6 +221,11 @@ export const MenuPage: React.FC = () => {
                 ? 'View your recent orders, itemized receipts, or reorder in one click'
                 : 'Browse 28 authentic dishes across Signature Pulaos, Pot Biryanis, Snacks & Traditional Sweets'}
             </p>
+            {import.meta.env.VITE_DEMO_MODE === 'true' && activeTab === 'menu' && (
+              <p className="font-body text-xs text-light-primary-container mt-1">
+                Demo catalog: sample dishes and prices. Orders aren&apos;t sent from this hosted page.
+              </p>
+            )}
           </div>
 
           {activeTab === 'menu' && (
